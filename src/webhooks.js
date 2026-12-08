@@ -13,7 +13,7 @@ async function deliverWebhook(url, payload, options = {}) {
       return { ok: true, status: res.status, attempts: attempt };
     }
     if (attempt < maxAttempts) {
-      await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
+      await new Promise((r) => setTimeout(r, baseDelayMs * (2 ** (attempt - 1))));
     }
   }
   return { ok: false, status: lastStatus, attempts: maxAttempts };
